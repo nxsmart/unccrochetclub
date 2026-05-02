@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Patterns — UNC Crochet Club</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="inner.css" />
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-circle">
+        <img src="assets/logo.png" alt="Crochet Club mascot" />
+      </div>
+      <span class="nav-logo-text">UNC Crochet Club</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="basics.html">Crochet basics</a></li>
+      <li><a href="patterns.html" class="active">Past patterns</a></li>
+      <li><a href="involved.html">Get involved</a></li>
+      <li><a href="thankyou.html">Thank you</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-mascot">🪡</div>
+    <div>
+      <p class="section-label">Archive</p>
+      <h1 class="page-title">Past patterns</h1>
+      <p class="page-subtitle">Everything we've made together — organized by semester. Click any pattern to open the Google Doc.</p>
+    </div>
+  </div>
+
+  <main class="inner-main">
+    <div class="patterns-grid" id="patterns-grid">
+      <!-- Patterns rendered by JS -->
+    </div>
+
+    <p class="add-resource-note" style="margin-top: 32px;">Have a pattern to add? <a href="https://docs.google.com/forms/d/e/1FAIpQLScBx-NsM1VnoqFgne7CEFJ7FTVPHFfIyUnHWDHLqrOivCfqJQ/viewform" target="_blank">Send us a suggestion →</a></p>
+  </main>
+
+  <footer>
+    <p>Sponsored by the UNC Department — add your sponsor here</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/crochetclubunc/" target="_blank">Instagram</a>
+      <a href="https://linktr.ee/unccrochetclub" target="_blank">Linktree</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScBx-NsM1VnoqFgne7CEFJ7FTVPHFfIyUnHWDHLqrOivCfqJQ/viewform" target="_blank">Suggestions</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    // ── ADD YOUR PATTERNS HERE ──
+    // Each semester is a group. Each pattern needs a title, difficulty, and Google Doc URL.
+    // difficulty: "Beginner" | "Intermediate" | "Advanced"
+    const semesters = [
+      {
+        semester: "Spring 2025",
+        patterns: [
+          { title: "Heart earrings", difficulty: "Beginner", url: "https://docs.google.com/document/d/PLACEHOLDER", description: "Valentine's Day — tiny heart earrings for your shawty bae 💕" },
+          { title: "Charm bracelets", difficulty: "Beginner", url: "https://docs.google.com/document/d/PLACEHOLDER", description: "Super beginner-friendly mini charms strung into a bracelet." },
+          { title: "Flag squares", difficulty: "Intermediate", url: "https://docs.google.com/document/d/PLACEHOLDER", description: "Culture Collab with AASA & HSAC — flags from around the world." },
+          { title: "Key chains", difficulty: "Beginner", url: "https://docs.google.com/document/d/PLACEHOLDER", description: "LDOC event — base + choose your own add-on pattern!" }
+        ]
+      },
+      {
+        semester: "Fall 2024",
+        patterns: [
+          { title: "Granny squares (charity)", difficulty: "Beginner", url: "https://docs.google.com/document/d/PLACEHOLDER", description: "Hearts for the Homeless — squares we wove into blankets." },
+          { title: "Baby hats", difficulty: "Beginner", url: "https://docs.google.com/document/d/PLACEHOLDER", description: "UNC Birthing Partners charity project." }
+        ]
+      }
+    ];
+
+    const difficultyColors = {
+      "Beginner": "green",
+      "Intermediate": "yellow",
+      "Advanced": "blue"
+    };
+
+    const grid = document.getElementById('patterns-grid');
+    semesters.forEach(s => {
+      const section = document.createElement('div');
+      section.className = 'semester-section';
+      section.innerHTML = `<h2 class="semester-heading">${s.semester}</h2>`;
+
+      const row = document.createElement('div');
+      row.className = 'pattern-row';
+
+      s.patterns.forEach(p => {
+        const isPlaceholder = p.url.includes('PLACEHOLDER');
+        const card = document.createElement('a');
+        card.className = 'pattern-card' + (isPlaceholder ? ' placeholder' : '');
+        card.href = isPlaceholder ? '#' : p.url;
+        card.target = '_blank';
+        card.innerHTML = `
+          <div class="pattern-card-top">
+            <span class="difficulty-badge ${difficultyColors[p.difficulty] || 'blue'}">${p.difficulty}</span>
+          </div>
+          <h3 class="pattern-name">${p.title}</h3>
+          <p class="pattern-desc">${isPlaceholder ? 'Add your Google Doc link in patterns.html' : p.description}</p>
+          <span class="pattern-link">${isPlaceholder ? 'Link not set' : 'Open pattern →'}</span>
+        `;
+        row.appendChild(card);
+      });
+
+      section.appendChild(row);
+      grid.appendChild(section);
+    });
+  </script>
+</body>
+</html>

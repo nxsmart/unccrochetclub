@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crochet Basics — UNC Crochet Club</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="inner.css" />
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-circle">
+        <img src="assets/logo.png" alt="Crochet Club mascot" />
+      </div>
+      <span class="nav-logo-text">UNC Crochet Club</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="basics.html" class="active">Crochet basics</a></li>
+      <li><a href="patterns.html">Past patterns</a></li>
+      <li><a href="involved.html">Get involved</a></li>
+      <li><a href="thankyou.html">Thank you</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-mascot">🧶</div>
+    <div>
+      <p class="section-label">Learn</p>
+      <h1 class="page-title">Crochet basics</h1>
+      <p class="page-subtitle">Never crocheted before? No worries! Work through these resources at your own pace and bring your questions to our next meeting.</p>
+    </div>
+  </div>
+
+  <main class="inner-main">
+
+    <!-- VIDEO RESOURCES -->
+    <section class="resource-section">
+      <h2 class="resource-heading">Video tutorials</h2>
+      <p class="resource-intro">These videos cover everything you need to get started. Watch them in order for the best experience!</p>
+
+      <div class="video-grid" id="video-grid">
+        <!-- Videos are rendered by JS from the data array below -->
+      </div>
+    </section>
+
+    <!-- WRITTEN GUIDES -->
+    <section class="resource-section">
+      <h2 class="resource-heading">Written guides & docs</h2>
+      <p class="resource-intro">Prefer to read along? These Google Docs walk you through the same basics step by step.</p>
+
+      <div class="doc-list" id="doc-list">
+        <!-- Docs rendered by JS -->
+      </div>
+
+      <p class="add-resource-note">Want to add a resource? <a href="https://docs.google.com/forms/d/e/1FAIpQLScBx-NsM1VnoqFgne7CEFJ7FTVPHFfIyUnHWDHLqrOivCfqJQ/viewform" target="_blank">Send us a suggestion →</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Sponsored by the UNC Department — add your sponsor here</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/crochetclubunc/" target="_blank">Instagram</a>
+      <a href="https://linktr.ee/unccrochetclub" target="_blank">Linktree</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScBx-NsM1VnoqFgne7CEFJ7FTVPHFfIyUnHWDHLqrOivCfqJQ/viewform" target="_blank">Suggestions</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    // ── ADD YOUR VIDEOS HERE ──
+    // To add a video, paste the YouTube URL and give it a title and description.
+    const videos = [
+      {
+        title: "How to hold your hook & yarn",
+        description: "The very first step — getting comfortable before you stitch.",
+        youtubeUrl: "https://www.youtube.com/watch?v=PLACEHOLDER1"
+      },
+      {
+        title: "Slip knot & chain stitch",
+        description: "Everything starts here. Learn the foundation chain.",
+        youtubeUrl: "https://www.youtube.com/watch?v=PLACEHOLDER2"
+      },
+      {
+        title: "Single crochet",
+        description: "The most important stitch — once you have this, you can make anything.",
+        youtubeUrl: "https://www.youtube.com/watch?v=PLACEHOLDER3"
+      },
+      {
+        title: "Magic ring",
+        description: "Essential for amigurumi and anything crocheted in the round.",
+        youtubeUrl: "https://www.youtube.com/watch?v=PLACEHOLDER4"
+      }
+    ];
+
+    // ── ADD YOUR DOCS HERE ──
+    // To add a doc, paste the Google Doc share link and give it a title.
+    const docs = [
+      {
+        title: "Beginner crochet guide",
+        description: "A full written walkthrough from slip knot to your first finished piece.",
+        url: "https://docs.google.com/document/d/PLACEHOLDER"
+      },
+      {
+        title: "Stitch abbreviations cheat sheet",
+        description: "A quick reference for all the abbreviations you'll see in patterns.",
+        url: "https://docs.google.com/document/d/PLACEHOLDER"
+      }
+    ];
+
+    // Render videos
+    function getYouTubeId(url) {
+      const match = url.match(/[?&]v=([^&#]+)/) || url.match(/youtu\.be\/([^?&#]+)/);
+      return match ? match[1] : null;
+    }
+
+    const videoGrid = document.getElementById('video-grid');
+    videos.forEach(v => {
+      const id = getYouTubeId(v.youtubeUrl);
+      const embedSrc = id && !id.includes('PLACEHOLDER')
+        ? `https://www.youtube.com/embed/${id}`
+        : null;
+
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        ${embedSrc
+          ? `<div class="video-embed"><iframe src="${embedSrc}" frameborder="0" allowfullscreen loading="lazy"></iframe></div>`
+          : `<div class="video-placeholder"><span>📹</span><p>Paste a YouTube link in basics.html to embed your video here</p></div>`
+        }
+        <div class="video-info">
+          <h3>${v.title}</h3>
+          <p>${v.description}</p>
+          ${!embedSrc ? `<a href="${v.youtubeUrl}" target="_blank" class="watch-link">Watch on YouTube →</a>` : ''}
+        </div>
+      `;
+      videoGrid.appendChild(card);
+    });
+
+    // Render docs
+    const docList = document.getElementById('doc-list');
+    docs.forEach(d => {
+      const isPlaceholder = d.url.includes('PLACEHOLDER');
+      const item = document.createElement('a');
+      item.className = 'doc-item' + (isPlaceholder ? ' placeholder' : '');
+      item.href = isPlaceholder ? '#' : d.url;
+      item.target = '_blank';
+      item.innerHTML = `
+        <div class="doc-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="1" width="10" height="14" rx="2" fill="#A8D8E8"/><path d="M3 4h6M3 7h8M3 10h6M13 8l2 2-2 2" stroke="#1A3A4A" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="doc-info">
+          <span class="doc-title">${d.title}</span>
+          <span class="doc-desc">${isPlaceholder ? 'Add your Google Doc link in basics.html' : d.description}</span>
+        </div>
+        <span class="doc-arrow">→</span>
+      `;
+      docList.appendChild(item);
+    });
+  </script>
+</body>
+</html>
